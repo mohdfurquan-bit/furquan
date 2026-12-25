@@ -123,6 +123,59 @@
             backdrop-filter: blur(12px);
             border-bottom: 1px solid var(--border);
         }
+        /* --- Dynamic Opening Loader --- */
+#loader {
+  position: fixed;
+  inset: 0;
+  background-color: #0d0d0d;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  transition: transform 0.8s cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+#loader.hide {
+  transform: translateY(-100%);
+  pointer-events: none;
+}
+
+.word-container {
+  display: flex;
+  overflow: hidden;
+  padding: 10px 0;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+.letter {
+  font-size: clamp(3rem, 8vw, 6rem);
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  display: inline-block;
+  transform: translateY(115%);
+  opacity: 0;
+  animation: revealLetter 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.letter:nth-child(1) { animation-delay: 0.1s; }
+.letter:nth-child(2) { animation-delay: 0.2s; }
+.letter:nth-child(3) { animation-delay: 0.3s; }
+.letter:nth-child(4) { animation-delay: 0.4s; }
+.letter:nth-child(5) { animation-delay: 0.5s; }
+.letter:nth-child(6) { animation-delay: 0.6s; }
+
+.letter:last-child {
+  color: #38bdf8;
+}
+
+@keyframes revealLetter {
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
 
         .brand {
             font-weight: 700;
@@ -806,6 +859,17 @@
 </head>
 
 <body>
+    <div id="loader">
+  <div class="word-container">
+    <span class="letter">F</span>
+    <span class="letter">u</span>
+    <span class="letter">r</span>
+    <span class="letter">q</span>
+    <span class="letter">a</span>
+    <span class="letter">n</span>
+  </div>
+</div>
+
     <div class="grain-overlay" aria-hidden="true"></div>
     <div class="cursor-dot" aria-hidden="true"></div>
     <div class="cursor-ring" aria-hidden="true"></div>
@@ -1574,6 +1638,15 @@
             initApiExplorer();
         })();
     </script>
+    <script>
+  window.addEventListener("load", () => {
+    const loader = document.getElementById("loader");
+    setTimeout(() => {
+      loader.classList.add("hide");
+    }, 1600);
+  });
+</script>
+
 </body>
 
 </html>
